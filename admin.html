@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomy - Admin Panel 🌸</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="./styling/style all 3.css">
+    <style>
+        .admin-section {
+            padding: 50px 20px;
+            background-color: #f6eeeb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .admin-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+        .admin-card h2 {
+            color: var(--section-color);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .form-group {
+            margin-bottom: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .form-group input {
+            padding: 10px;
+            border: 2px solid var(--button-color);
+            border-radius: 8px;
+            outline: none;
+        }
+        .btn-add {
+            background-color: var(--section-color);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .btn-add:hover {
+            background-color: var(--text-color);
+        }
+        .btn-danger {
+            background-color: #b85c5c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+        }
+        .table-container {
+            width: 100%;
+            max-width: 800px;
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background-color: var(--section-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="searchbar">
+        <h1><strong>Bloomy</strong></h1>
+        <div class="search-container">
+            <input type="text" placeholder="search here">
+            <button type="submit">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                search
+            </button>
+        </div>
+    </nav>
+
+    <nav class="navbar">
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></label>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="Prouduct.html">Products</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="admin.html" class="active">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="admin-section">
+        <div class="admin-card">
+            <h2>Add New Product 🌸</h2>
+            <div class="form-group">
+                <input type="text" id="Pro" placeholder="Product Name (e.g. Red Rose Bouquet)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="Pri" placeholder="Price (e.g. $25)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="cat" placeholder="Category (e.g. Roses)">
+            </div>
+            <div class="form-group">
+                <input type="text" id="Des" placeholder="Image Name (e.g. 1.image.jpg)">
+            </div>
+            <button onclick="addProduct()" class="btn-add">Add Product</button>
+            <button onclick="deleteAllProducts()" class="btn-danger">Delete All Products</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Price</th>
+                        <th>Category</th>
+                        <th>Image Name</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer>
+        <p>Bloomy 🌸 | Made with Love</p>
+    </footer>
+
+    <script src="admin.js"></script>
+</body>
+</html>
